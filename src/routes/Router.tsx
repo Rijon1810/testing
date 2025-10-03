@@ -6,11 +6,15 @@ const Layout = Loadable(lazy(() => import("../components/layout/Layout")));
 const Dashboard = Loadable(lazy(() => import("../views/dashboard/Dashboard")));
 const Sell = Loadable(lazy(() => import("../views/sell/Sell")));
 const Login = Loadable(lazy(() => import("../views/login/Login")));
+const LandingPage = Loadable(lazy(() => import("../views/landing/LandingPage")));
 const Notfound = Loadable(
   lazy(() => import("../components/errorboundary/404"))
 );
 
 const Router = [
+  // Ignored current layout for landing page
+  { path: "/landing", element: <LandingPage /> },
+
   {
     path: "/",
     element: <Layout />,
